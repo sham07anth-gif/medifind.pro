@@ -1,0 +1,171 @@
+// =============================
+// 🔧 HELPER FUNCTIONS (FIXED)
+// =============================
+function $(id){
+  return document.getElementById(id);
+}
+
+function on(el, event, fn){
+  if(el) el.addEventListener(event, fn);
+}
+
+function toast(msg){
+  alert(msg);
+}
+
+// =============================
+// 📍 LOCATION
+// =============================
+let userCoords = null;
+
+function updateUserPosition(pos){
+  const { latitude, longitude } = pos.coords;
+  userCoords = { lat: latitude, lon: longitude };
+}
+
+// Get location automatically
+if (navigator.geolocation) {
+  navigator.geolocation.getCurrentPosition(updateUserPosition, () => {
+    toast("Enable location access");
+  });
+}
+
+// =============================
+// 🔍 MEDICINE SEARCH (FIXED)
+// =============================
+on($('search-medicine-btn'), 'click', () => {
+  const med = $('medicine-search-box').value.trim();
+
+  if (!med) return toast("Enter medicine name");
+
+  // Removed missing functions
+  toast("Searching for: " + med);
+});
+
+// =============================
+// 💊 MEDICAL SHOPS
+// =============================
+on($('find-medical-btn'), 'click', () => {
+  if (!userCoords) return toast("Enable location first");
+
+  const { lat, lon } = userCoords;
+  window.open(`https://www.google.com/maps/search/medical+store/@${lat},${lon},15z`);
+});
+
+// =============================
+// 🏥 HOSPITALS
+// =============================
+on($('find-hospital-btn'), 'click', () => {
+  if (!userCoords) return toast("Enable location first");
+
+  const { lat, lon } = userCoords;
+  window.open(`https://www.google.com/maps/search/hospitals/@${lat},${lon},15z`);
+});
+
+// =============================
+// 🩺 ONLINE DOCTOR
+// =============================
+on($('doctor-consult-btn'), 'click', () => {
+  window.open("https://www.practo.com/consult", "_blank");
+});
+
+// =============================
+// 🗄️ DATABASE SYSTEM (FIXED)
+// =============================
+
+// Fix missing VIEWS
+const VIEWS = {};
+VIEWS.database = $('database-view');
+
+// Fix missing showView
+function showView(viewName){
+  document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
+  if (VIEWS[viewName]) VIEWS[viewName].classList.remove('hidden');
+}
+
+// Sidebar navigation
+document.querySelectorAll('.side-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const tab = btn.dataset.tab;
+
+    if(tab === 'database'){
+      showView('database');
+      renderDB();
+    }
+  });
+});
+
+// =============================
+// 💾 STORAGE
+// =============================
+function getDB(){
+  return JSON.parse(localStorage.getItem("med_db") || "[]");
+}
+
+function saveDB(data){
+  localStorage.setItem("med_db", JSON.stringify(data));
+}
+
+// =============================
+// 📊 RENDER TABLE
+// =============================
+function renderDB(){
+  const table = $('db-table');
+  if (!table) return;
+
+  const data = getDB();
+  table.innerHTML = "";
+
+  data.forEach((item, index) => {
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+      <td>${item.name}</td>
+      <td>₹${item.price}</td>
+      <td>${item.desc}</td>
+      <td>
+        <button onclick="deleteMed(${index})">Delete</button>
+      </td>
+    `;
+
+    table.appendChild(row);
+  });
+}
+
+// =============================
+// ➕ ADD MEDICINE
+// =============================
+on($('db-add-btn'), 'click', () => {
+  const name = $('db-med-name').value.trim();
+  const price = $('db-med-price').value;
+  const desc = $('db-med-desc').value.trim();
+
+  if (!name) return toast("Enter medicine name");
+
+  const data = getDB();
+  data.push({ name, price, desc });
+
+  saveDB(data);
+  renderDB();
+
+  $('db-med-name').value = "";
+  $('db-med-price').value = "";
+  $('db-med-desc').value = "";
+
+  toast("Medicine added");
+});
+
+// =============================
+// ❌ DELETE
+// =============================
+function deleteMed(index){
+  const data = getDB();
+  data.splice(index, 1);
+  saveDB(data);
+  renderDB();
+}
+
+// =============================
+// 🚀 LOAD ON START
+// =============================
+renderDB();

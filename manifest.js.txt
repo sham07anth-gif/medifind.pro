@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "MediFind Pro",
+  "version": "1.0",
+  "description": "Medicine finder and database",
+  "action": {
+    "default_popup": "index.html"
+  },
+  "permissions": ["geolocation"]
+}

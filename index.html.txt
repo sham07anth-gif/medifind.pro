@@ -1,0 +1,38 @@
+<!-- ✅ MediFind Pro Health Services -->
+<section class="card glass mt12">
+  <h3>Health Services</h3>
+
+  <div class="row gap8 wrap">
+    <input id="medicine-search-box" class="search-xl" type="text" placeholder="Search medicine...">
+
+    <button id="search-medicine-btn" class="btn">🔍 Search</button>
+    <button id="find-medical-btn" class="btn outline">💊 Medical Shops</button>
+    <button id="find-hospital-btn" class="btn outline">🏥 Hospitals</button>
+    <button id="doctor-consult-btn" class="btn">🩺 Doctor</button>
+  </div>
+
+  <small class="hint">Quick access to medicines, hospitals, and doctors</small>
+</section>
+
+<button class="side-btn" data-tab="database">🗄️ Database</button>
+
+<section id="database-view" class="view hidden">
+  <div class="card lg glass">
+    <h2>Medicine Database</h2>
+
+    <div class="form">
+      <input id="db-med-name" type="text" placeholder="Medicine Name">
+      <input id="db-med-price" type="number" placeholder="Price ₹">
+      <input id="db-med-desc" type="text" placeholder="Description">
+
+      <button id="db-add-btn" class="btn">Add Medicine</button>
+    </div>
+
+    <table>
+      <tbody id="db-table"></tbody>
+    </table>
+  </div>
+</section>
+<script src="script.js"></script>
+</body>
+</html>
